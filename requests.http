@@ -1,68 +1,91 @@
+@api = http://localhost:4000/api
+
 ### Health check
-GET http://localhost:4000/api/health
+GET {{api}}/health
 
 ### List all products
-GET http://localhost:4000/api/products
+GET {{api}}/products
 
-### Search by keyword and category
-GET http://localhost:4000/api/products?keyword=thun&category=Thời%20trang
+### Pagination and sorting
+GET {{api}}/products?page=1&limit=4&sort=price_asc
 
-### Get a product
-GET http://localhost:4000/api/products/2
+### Search without accent
+GET {{api}}/products?keyword=ao
 
-### Create a product (expect 201)
-POST http://localhost:4000/api/products
+### Invalid sort and page (expect 400 with errors)
+GET {{api}}/products?sort=abc&page=0
+
+### Invalid product (expect 400 with errors)
+POST {{api}}/products
 Content-Type: application/json
-
 {
-  "name": "Mũ lưỡi trai",
-  "price": 99000,
-  "category": "Phụ kiện",
-  "stock": 30
-}
-
-### Invalid product (expect 400)
-POST http://localhost:4000/api/products
-Content-Type: application/json
-
-{
-  "name": "",
-  "price": -5
-}
-
-### Update a product (expect 200)
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
-  "price": 135000,
-  "stock": 10
-}
-
-### Invalid price update (expect 400)
-PUT http://localhost:4000/api/products/1
-Content-Type: application/json
-
-{
+  "name": "A",
   "price": -1
 }
 
-### Update stock (expect 200)
-PATCH http://localhost:4000/api/products/1/stock
+### Invalid category reference (expect 400)
+POST {{api}}/products
 Content-Type: application/json
-
 {
-  "stock": 7
+  "name": "Sản phẩm thử",
+  "price": 100000,
+  "stock": 10,
+  "categoryId": 99
 }
 
-### List unique categories
-GET http://localhost:4000/api/categories
+### Create product (expect 201)
+POST {{api}}/products
+Content-Type: application/json
+{
+  "name": "Mũ lưỡi trai",
+  "price": 99000,
+  "stock": 30,
+  "categoryId": 4
+}
 
-### Delete a product (expect 204)
-DELETE http://localhost:4000/api/products/6
+### List categories
+GET {{api}}/categories
 
-### Get deleted product (expect 404)
-GET http://localhost:4000/api/products/6
+### Create order with 2 shirts and 1 bottle (expect 201)
+POST {{api}}/orders
+Content-Type: application/json
+{
+  "customerName": "Nguyen Van A",
+  "phone": "0912345678",
+  "address": "123 Duong ABC",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 4, "quantity": 1 }
+  ]
+}
+
+### Overstock order (expect 409)
+POST {{api}}/orders
+Content-Type: application/json
+{
+  "customerName": "Nguyen Van B",
+  "phone": "0987654321",
+  "address": "456 Duong XYZ",
+  "items": [
+    { "productId": 2, "quantity": 50 }
+  ]
+}
+
+### Get order
+GET {{api}}/orders/1
+
+### Filter orders
+GET {{api}}/orders?status=pending
+
+### Cancel order and restore stock
+PATCH {{api}}/orders/1/status
+Content-Type: application/json
+{
+  "status": "cancelled"
+}
+
+### Delete product already used in an order (expect 409)
+DELETE {{api}}/products/1
 
 ### Unknown route (expect 404)
-GET http://localhost:4000/api/xyz
+GET {{api}}/xyz

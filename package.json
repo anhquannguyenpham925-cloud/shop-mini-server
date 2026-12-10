@@ -9,9 +9,11 @@
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mysql2": "^3.26.5",
+    "zod": "^4.6.7"
   },
-  "description": "Express REST API for Lab 5. Product data is held in memory and resets when the server restarts; the MySQL schema and sample data are prepared for the next lab.",
+  "description": "Express REST API for ShopMini with MySQL, Zod validation, transactions, and order management.",
   "main": "index.js",
   "repository": {
     "type": "git",

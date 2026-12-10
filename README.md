@@ -1,6 +1,6 @@
 # ShopMini Server
 
-Express REST API for Lab 5. Product data is held in memory and resets when the server restarts; the MySQL schema and sample data are prepared for the next lab.
+Express REST API for ShopMini. Lab 6 connects products, categories, and orders to MySQL.
 
 ## Run
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-The server listens on `http://localhost:4000` by default. Change `PORT` in `.env` to use another port.
+The server listens on `http://localhost:4000` by default. Copy `.env.example` to `.env` and set the local MySQL credentials.
 
 ## MySQL database
 
@@ -26,6 +26,11 @@ Run `database/schema.sql` followed by `database/seed.sql` in MySQL Workbench or 
 - `PUT /api/products/:id`
 - `PATCH /api/products/:id/stock`
 - `DELETE /api/products/:id`
+- `PATCH /api/products/:id/stock`
 - `GET /api/categories`
+- `POST /api/orders`
+- `GET /api/orders`
+- `GET /api/orders/:id`
+- `PATCH /api/orders/:id/status`
 
 Example requests are in `requests.http`.
