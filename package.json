@@ -8,7 +8,20 @@
     "start": "node --env-file=.env src/server.js"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^5.1.0"
-  }
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "description": "Express REST API for Lab 5. Product data is held in memory and resets when the server restarts; the MySQL schema and sample data are prepared for the next lab.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anhquannguyenpham925-cloud/shop-mini-server.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/anhquannguyenpham925-cloud/shop-mini-server/issues"
+  },
+  "homepage": "https://github.com/anhquannguyenpham925-cloud/shop-mini-server#readme"
 }
