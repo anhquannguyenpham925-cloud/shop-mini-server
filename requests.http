@@ -1,0 +1,68 @@
+### Health check
+GET http://localhost:4000/api/health
+
+### List all products
+GET http://localhost:4000/api/products
+
+### Search by keyword and category
+GET http://localhost:4000/api/products?keyword=thun&category=Thời%20trang
+
+### Get a product
+GET http://localhost:4000/api/products/2
+
+### Create a product (expect 201)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+
+{
+  "name": "Mũ lưỡi trai",
+  "price": 99000,
+  "category": "Phụ kiện",
+  "stock": 30
+}
+
+### Invalid product (expect 400)
+POST http://localhost:4000/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -5
+}
+
+### Update a product (expect 200)
+PUT http://localhost:4000/api/products/1
+Content-Type: application/json
+
+{
+  "price": 135000,
+  "stock": 10
+}
+
+### Invalid price update (expect 400)
+PUT http://localhost:4000/api/products/1
+Content-Type: application/json
+
+{
+  "price": -1
+}
+
+### Update stock (expect 200)
+PATCH http://localhost:4000/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": 7
+}
+
+### List unique categories
+GET http://localhost:4000/api/categories
+
+### Delete a product (expect 204)
+DELETE http://localhost:4000/api/products/6
+
+### Get deleted product (expect 404)
+GET http://localhost:4000/api/products/6
+
+### Unknown route (expect 404)
+GET http://localhost:4000/api/xyz
